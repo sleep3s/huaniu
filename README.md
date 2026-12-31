@@ -71,7 +71,7 @@
 
 ## 下载与安装
 
-以下为本版本已本地构建的发布包（位于 `build/` 目录，未经 git 跟踪，可直接上传到 GitHub Releases 供他人下载）：
+以下为本版本已构建的发布包（位于 `build/` 目录，未纳入 git 仓库；GitHub Releases 页面也提供下载）：
 
 | 平台 | 架构 | 安装包 / 文件 | 说明 |
 | --- | --- | --- | --- |
@@ -126,7 +126,7 @@
 环境要求：**Go 1.27+**（`go.mod` 声明 `go 1.27.5` 与 `tool github.com/egoist/mygo/cmd/mygo`；Go 1.25 会通过 `GOTOOLCHAIN=auto` 自动切换工具链）。原生 UI 不需要 Node / Bun、Xcode 或 cgo。
 
 ```bash
-git clone https://github.com/<your-name>/huaniu.git
+git clone https://github.com/sleep3s/huaniu.git
 cd huaniu
 
 go tool mygo dev        # 开发模式：编译并运行，改 Go 文件自动重启
