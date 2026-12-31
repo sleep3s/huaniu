@@ -113,7 +113,13 @@ func (a *App) dialogDeletePlaylist(panel ui.Element, plID string) {
 func (a *App) dialogAddTrack(panel ui.Element, trackID string) {
 	t := a.trackByID(trackID)
 	if t == nil {
-		a.dialog.Set("")
+		// 歌曲已经不在曲库：不在这里写信号（视图构建期间不能写），只给出提示和关闭按钮。
+		panel.Style(s.Width(420))
+		ui.Text("歌曲已不在曲库中").Style(dialogTitleStyle())
+		ui.Text("这首歌可能已被移除，关闭这个窗口即可。").Style(dialogDescStyle())
+		ui.Row().Style(dialogFooterStyle()).Children(func() {
+			ui.Button("关闭").OnClick(func() { a.dialog.Set("") })
+		})
 		return
 	}
 	panel.Style(s.Width(460))
