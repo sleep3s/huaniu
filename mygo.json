@@ -1,0 +1,10 @@
+{
+  "name": "花牛音乐",
+  "slug": "huaniu",
+  "identifier": "com.huaniu.music",
+  "version": "1.0.0",
+  "copyright": "Copyright © 2026 huaniu contributors",
+  "publisher": "huaniu contributors",
+  "license": "MIT",
+  "out": "build"
+}

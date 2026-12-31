@@ -1,0 +1,13 @@
+# Build output
+/build/
+/dist/
+/mygo-music
+/huaniu
+
+# MyGo local files (mygo install-skills / mygo dev)
+/.mygo/
+/.agents/
+/.claude/
+
+# OS / editor
+.DS_Store
