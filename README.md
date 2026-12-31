@@ -152,6 +152,7 @@ go tool mygo build -platform darwin/amd64,darwin/arm64,windows/amd64,linux/amd64
 - 产物目录：`build/darwin-amd64`、`build/darwin-arm64`、`build/windows-amd64`、`build/linux-amd64`（由 `mygo.json` 的 `out` 决定）。
 - macOS 的 `.app` / DMG 需要 macOS 的签名与磁盘镜像工具（`codesign`、`hdiutil`）；Windows 的 NSIS 安装向导 `huaniu-setup-*.exe` 只在有 NSIS（`makensis`）的环境才会生成，在 macOS 上交叉编译 Windows 目标得到的是便携 `花牛音乐.exe` 与 `huaniu-*.zip`（Windows 安装包可直接用 `go tool mygo build -platform windows/amd64` 生成，不生成也可直接使用便携 zip）。
 - 应用显示名由 `mygo.json` 的 `name`（花牛音乐）决定，包名 / 安装包 / Linux 可执行文件等 ASCII 名称由 `slug`（`huaniu`）决定；Bundle ID 为 `com.huaniu.music`。
+- `mygo.json` 以及 `go tool mygo ...` 里的 **mygo 是开发框架的名字**（类似 Electron 项目里的 `electron`）；配置文件必须叫 `mygo.json`，这是框架固定的文件名（`cmd/mygo/config.go` 里写死）。软件本身的名字是 **花牛音乐 / huaniu**：窗口标题、界面品牌、`.app`、DMG、`.deb` / `.rpm`、配置目录都是花牛音乐，应用界面里不出现 mygo。
 - 调试渲染：`MYGO_GPU=0` 强制 CPU 渲染；`MYGO_FRAME_STATS=1` 打印慢帧；开发构建默认带 `mygo-automation` 套接字，可用 `mygo-automation snapshot/screenshot/click` 驱动界面。
 - 3 首示例曲目（《晚风电台》《雨停之前》《迷途星》）为项目原创内容，音频由数学合成生成，WAV 与 PNG 封面内嵌在二进制的 `assets/` 中。
 
@@ -179,7 +180,7 @@ huaniu/
 │   ├── main_test.go     # 基础视图测试
 │   └── features_test.go # 歌曲库 / 皮肤 / 波纹 / 面板折叠流程测试
 ├── docs/screenshots/    # README 界面截图
-├── mygo.json            # 应用配置（name=花牛音乐, slug=huaniu, identifier, version, MIT）
+├── mygo.json            # MyGo 框架应用配置（文件名由框架固定；name=花牛音乐, slug=huaniu, identifier, version, MIT）
 ├── LICENSE              # MIT 开源许可证
 ├── go.mod / go.sum
 └── build/               # 构建产物（已加入 .gitignore，发布时上传 Releases）
