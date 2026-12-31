@@ -9,6 +9,7 @@
 ![Offline](https://img.shields.io/badge/offline-no%20network-2ea44f)
 ![Lightweight](https://img.shields.io/badge/lightweight-~27%20MB-00b4d8)
 ![Portable](https://img.shields.io/badge/portable-no%20install-22c55e)
+[![Latest release](https://img.shields.io/github/v/release/sleep3s/huaniu?color=ff5fa2)](https://github.com/sleep3s/huaniu/releases/latest)
 
 **花牛音乐**（英文副标 HUANIU MUSIC，项目与程序包名 **huaniu**）是一个纯 Go 的原生桌面音乐播放器。界面、唱片与音乐波纹全部由 Go 自绘，音频解码播放、元数据解析、曲库扫描也在 Go 里完成；支持 macOS、Windows 与 Linux。
 
@@ -71,16 +72,18 @@
 
 ## 下载与安装
 
-以下为本版本已构建的发布包（位于 `build/` 目录，未纳入 git 仓库；GitHub Releases 页面也提供下载）：
+点击文件名即可直接下载（安装包托管在 [GitHub Releases · v1.0.0](https://github.com/sleep3s/huaniu/releases/tag/v1.0.0)，对应源码标签 `v1.0.0`）：
 
 | 平台 | 架构 | 安装包 / 文件 | 说明 |
 | --- | --- | --- | --- |
-| macOS | Apple Silicon（M 芯片） | `build/darwin-arm64/huaniu-1.0.0-arm64.dmg`（17.6 MB） | 双击 DMG，把 **花牛音乐** 拖入 Applications（安装式） |
-| macOS | Intel（x86_64） | `build/darwin-amd64/huaniu-1.0.0-amd64.dmg`（18.2 MB） | 同上；本机已实机运行验证 |
-| Windows | x64 | `build/windows-amd64/huaniu-1.0.0-windows-amd64.zip`（19.0 MB） | **绿色免安装**：解压到任意目录，双击 `花牛音乐.exe` 即用（不写注册表、不需要管理员权限，`icon.png` 为快捷方式备用图标）；也可直接运行未压缩的 `花牛音乐.exe`（27.4 MB） |
-| Linux | x86_64 | `build/linux-amd64/huaniu_1.0.0_amd64.deb`（18.9 MB） | 安装版（Debian / Ubuntu）：`sudo dpkg -i huaniu_1.0.0_amd64.deb`，依赖由包管理器拉取 |
-| Linux | x86_64 | `build/linux-amd64/huaniu-1.0.0-1.x86_64.rpm`（18.9 MB） | 安装版（Fedora / RHEL）：`sudo rpm -i huaniu-1.0.0-1.x86_64.rpm` |
-| Linux | x86_64 | `build/linux-amd64/huaniu-1.0.0-linux-amd64.tar.gz`（19.2 MB） | **绿色免安装**：解压后直接运行 `./huaniu`（含 `huaniu.desktop` 与图标；不写系统目录、不需要 root；需系统已装 GTK 4.14+ 等桌面库）。可选：用同目录的 `install.sh` 注册到应用菜单（`sh install.sh`，用户级安装到 `~/.local/huaniu.app`；`sh install.sh --uninstall` 卸载并保留配置）；同目录另有 Arch 用的 `PKGBUILD` |
+| macOS | Apple Silicon（M 芯片） | [huaniu-1.0.0-arm64.dmg](https://github.com/sleep3s/huaniu/releases/download/v1.0.0/huaniu-1.0.0-arm64.dmg)（17.6 MB） | 双击 DMG，把 **花牛音乐** 拖入 Applications（安装式） |
+| macOS | Intel（x86_64） | [huaniu-1.0.0-amd64.dmg](https://github.com/sleep3s/huaniu/releases/download/v1.0.0/huaniu-1.0.0-amd64.dmg)（18.2 MB） | 同上；本机已实机运行验证 |
+| Windows | x64 | [huaniu-1.0.0-windows-amd64.zip](https://github.com/sleep3s/huaniu/releases/download/v1.0.0/huaniu-1.0.0-windows-amd64.zip)（19.0 MB） | **绿色免安装**：解压到任意目录，双击 `花牛音乐.exe` 即用（不写注册表、不需要管理员权限，`icon.png` 为快捷方式备用图标） |
+| Linux | x86_64 | [huaniu_1.0.0_amd64.deb](https://github.com/sleep3s/huaniu/releases/download/v1.0.0/huaniu_1.0.0_amd64.deb)（18.9 MB） | 安装版（Debian / Ubuntu）：`sudo dpkg -i huaniu_1.0.0_amd64.deb`，依赖由包管理器拉取 |
+| Linux | x86_64 | [huaniu-1.0.0-1.x86_64.rpm](https://github.com/sleep3s/huaniu/releases/download/v1.0.0/huaniu-1.0.0-1.x86_64.rpm)（18.9 MB） | 安装版（Fedora / RHEL）：`sudo rpm -i huaniu-1.0.0-1.x86_64.rpm` |
+| Linux | x86_64 | [huaniu-1.0.0-linux-amd64.tar.gz](https://github.com/sleep3s/huaniu/releases/download/v1.0.0/huaniu-1.0.0-linux-amd64.tar.gz)（19.2 MB） | **绿色免安装**：解压后直接运行 `./huaniu`（含 `huaniu.desktop` 与图标；不写系统目录、不需要 root；需系统已装 GTK 4.14+ 等桌面库）。可选：下载同目录的 [install.sh](https://github.com/sleep3s/huaniu/releases/download/v1.0.0/install.sh) 配合压缩包注册到应用菜单（`sh install.sh`，用户级安装到 `~/.local/huaniu.app`；`sh install.sh --uninstall` 卸载并保留配置）；Arch 用户另可取 [PKGBUILD](https://github.com/sleep3s/huaniu/releases/download/v1.0.0/PKGBUILD) |
+
+校验文件：[SHA256SUMS.txt](https://github.com/sleep3s/huaniu/releases/download/v1.0.0/SHA256SUMS.txt)（下载后执行 `shasum -a 256 -c SHA256SUMS.txt` 校验安装包完整性）。
 
 > 说明：macOS 版本为 ad-hoc 签名、未做 Apple 公证，首次打开若被 Gatekeeper 拦截，请右键 →「打开」。Windows 便携版未做代码签名，首次运行可能出现 SmartScreen 提示（点「更多信息 → 仍要运行」）。Windows 的 NSIS 安装向导（`huaniu-setup-1.0.0-amd64.exe`）需要在装有 NSIS（`makensis`）的环境执行 `go tool mygo build` 才会生成；当前仅提供便携 zip。
 
